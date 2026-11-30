@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SiteTrack Pro" />
+  <title>SiteTrack Pro — Civil Site Supervision App</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-light: #fef3c7;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .site-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .site-name-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      width: 240px;
+      max-width: 58vw;
+    }
+
+    .site-name-input:hover, .site-name-input:focus {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      outline: none;
+    }
+
+    .site-sub-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      padding-left: 6px;
+      flex-wrap: wrap;
+    }
+
+    .site-sub-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(203, 213, 225, 0.4);
+      color: #e2e8f0;
+      font-size: 12px;
+      width: 115px;
+      padding: 1px 2px;
+    }
+
+    .site-sub-input:focus {
+      outline: none;
+      border-bottom-color: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-top:active {
+      transform: scale(0.97);
+    }
+
+    /* Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Desktop / Tablet Top Nav */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      padding: 9px 4px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 24px;
+      }
+      .nav-bar {
+        position: static;
+        max-width: 980px;
+        margin: 12px auto 0;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+      .nav-btn {
+        flex-direction: row;
+        gap: 8px;
+        padding: 12px;
+        font-size: 13px;
+      }
+      .nav-btn.active::before {
+        top: auto;
+        bottom: 0;
+      }
+    }
+
+    /* Sections */
+    .tab-section {
+      display: none;
+    }
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-red { background: var(--red-light); color: var(--red); }
+    .badge-amber { background: var(--primary-light); color: var(--primary-dark); }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
+    .badge-slate { background: #e2e8f0; color: #334155; }
+
+    /* Material Stock Cards */
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .material-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 840px) {
+      .material-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mat-card.low-stock {
+      border-color: #fca5a5;
+      background: #fffafa;
+    }
+
+    .mat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .mat-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .mat-stock {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .mat-unit {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mat-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-bar .input, .filter-bar .select {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    /* Sub-tabs (Labour) */
+    .subtabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .subtab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .subtab-btn.active {
+      background: var(--surface);
+      color: var(--navy);
+      box-shadow: var(--shadow);
+    }
+
+    /* Date Navigator */
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    /* Role Cards (MAS / MC / FC) */
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .role-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 185px;
+    }
+
+    .role-code-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .role-title {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .role-rate-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .rate-input {
+      width: 72px;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stepper-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      min-width: 40px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+    }
+
+    .step-btn:active {
+      background: #e2e8f0;
+    }
+
+    .step-btn.plus {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .step-btn.half {
+      font-size: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #fde68a;
+    }
+
+    .count-display {
+      min-width: 48px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .role-subtotal {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--green);
+      min-width: 82px;
+      text-align: right;
+    }
+
+    .daily-summary-banner {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Tables & Ledgers */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--red);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .del-btn:hover {
+      background: var(--red-light);
+    }
+
+    /* Progress bars for Petty Cash categories */
+    .cat-bar-row {
+      margin-bottom: 10px;
+    }
+    .cat-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .cat-bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 460px;
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .nav-bar, .top-actions, .quick-actions, .btn, .del-btn, .filter-bar, .step-btn, .subtabs {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .topbar {
+        background: #0f172a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .tab-section {
+        display: block !important;
+        margin-bottom: 20px;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Site Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ST</div>
+        <div class="site-meta">
+          <div class="site-title-row">
+            <input id="siteNameInput" class="site-name-input" type="text" title="Click to edit site name" />
+          </div>
+          <div class="site-sub-row">
+            <span>📍 <input id="siteLocInput" class="site-sub-input" type="text" title="Edit location" /></span>
+            <span>👷 Eng: <input id="siteEngInput" class="site-sub-input" type="text" title="Edit engineer name" /></span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn-top" onclick="exportCSV()">📥 Export CSV</button>
+        <button class="btn-top" onclick="window.print()">🖨️ Print Report</button>
+        <button class="btn-top" onclick="resetSampleData()">↺ Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-bar" aria-label="Primary Navigation">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span class="nav-icon">📊</span>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-tab="materials" onclick="switchTab('materials')">
+      <span class="nav-icon">🧱</span>
+      <span>Materials</span>
+    </button>
+    <button class="nav-btn" data-tab="labour" onclick="switchTab('labour')">
+      <span class="nav-icon">👷</span>
+      <span>Labour (MAS/MC)</span>
+    </button>
+    <button class="nav-btn" data-tab="pettycash" onclick="switchTab('pettycash')">
+      <span class="nav-icon">💰</span>
+      <span>Petty Cash</span>
+    </button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-section active">
+      <div class="kpi-grid" id="dashboardKpis"></div>
+
+      <div class="quick-actions">
+        <button class="btn btn-navy" onclick="openStockModal('IN')">+ Stock In/Out</button>
+        <button class="btn btn-primary" onclick="switchTab('labour')">👷 Today's MAS/MC</button>
+        <button class="btn btn-green" onclick="openCashModal('EXPENSE')">+ Petty Cash</button>
+      </div>
+
+      <div class="card" id="lowStockCard">
+        <div class="section-header">
+          <div class="section-title">⚠️ Low Stock Alerts</div>
+          <span class="badge badge-red" id="lowStockBadge">0 Low</span>
+        </div>
+        <div id="lowStockList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">🕒 Recent Site Activity</div>
+          <span style="font-size:12px;color:var(--text-muted);" id="todayDateLabel"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Module</th>
+                <th>Details / Notes</th>
+                <th class="text-right">Value / Qty</th>
+              </tr>
+            </thead>
+            <tbody id="recentActivityBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MATERIAL STOCK & NOTES ==================== -->
+    <section id="tab-materials" class="tab-section">
+      <div class="section-header">
+        <div class="section-title">🧱 Material Stock Inventory</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="openAddMaterialModal()">+ New Material</button>
+          <button class="btn btn-primary btn-sm" onclick="openStockModal('IN')">+ Log Stock</button>
+        </div>
+      </div>
+
+      <div class="material-grid" id="materialCardsGrid"></div>
+
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">📝 Material Stock Log & Challan Notes</div>
+        </div>
+        <div class="filter-bar">
+          <select id="matFilterSelect" class="select" onchange="renderMaterialLogs()">
+            <option value="ALL">All Materials</option>
+          </select>
+          <select id="matTypeFilter" class="select" onchange="renderMaterialLogs()">
+            <option value="ALL">In & Out</option>
+            <option value="IN">Stock In (+)</option>
+            <option value="OUT">Stock Out (-)</option>
+          </select>
+          <input id="matSearchInput" class="input" type="text" placeholder="Search challan, supplier, work note..." oninput="renderMaterialLogs()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Material</th>
+                <th>Type</th>
+                <th class="text-right">Qty</th>
+                <th>Notes / Challan / Work Area</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="materialLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LABOUR ATTENDANCE (MAS / MC) ==================== -->
+    <section id="tab-labour" class="tab-section">
+      <div class="subtabs">
+        <button class="subtab-btn active" id="subtabDailyBtn" onclick="switchLabourSubtab('daily')">📋 Daily MAS / MC Entry</button>
+        <button class="subtab-btn" id="subtabRegisterBtn" onclick="switchLabourSubtab('register')">📑 Register & Bill Summary</button>
+      </div>
+
+      <!-- Daily Entry View -->
+      <div id="labourDailyView">
+        <div class="date-nav">
+          <button class="btn btn-outline btn-sm" onclick="shiftLabourDate(-1)">◀ Prev</button>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="date" id="labourDateInput" class="input" style="padding:6px 8px;font-weight:700;" onchange="loadLabourDate()" />
+            <button class="btn btn-outline btn-sm" onclick="setLabourToday()">Today</button>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="shiftLabourDate(1)">Next ▶</button>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Maistry / Contractor & Work Location Note</label>
+              <input type="text" id="labourNoteInput" class="input" placeholder="e.g., Perumal Maistry - 1st floor brickwork & plastering" oninput="saveCurrentLabourEntry()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Daily OT / Bata / Tea Allowance (₹)</label>
+              <input type="number" id="labourOtInput" class="input" min="0" step="50" placeholder="0" oninput="saveCurrentLabourEntry()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">👷 Role Headcount & Daily Rates</div>
+          <button class="btn btn-outline btn-sm" onclick="openAddRoleModal()">+ Add Category (BB/CP/EL)</button>
+        </div>
+
+        <div class="role-list" id="labourRoleList"></div>
+
+        <div class="daily-summary-banner" id="dailyLabourBanner"></div>
+      </div>
+
+      <!-- Register & Bill View -->
+      <div id="labourRegisterView" style="display:none;">
+        <div class="card">
+          <div class="section-header">
+            <div class="section-title">💰 Category-Wise Wage Bill</div>
+            <select id="labourPeriodFilter" class="select" style="width:auto;" onchange="renderLabourRegister()">
+              <option value="ALL">All Recorded Dates</option>
+              <option value="7">Last 7 Days (Weekly Bill)</option>
+              <option value="MONTH">This Month</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Category</th>
+                  <th class="text-right">Total Man-Days</th>
+                  <th class="text-right">Wage Subtotal (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="labourBillSummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div class="section-title">📅 Date-Wise Muster Register</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Headcount Breakdown</th>
+                  <th>Work Note</th>
+                  <th class="text-right">OT/Bata</th>
+                  <th class="text-right">Total (₹)</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="labourMusterBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PETTY CASH DETAILS ==================== -->
+    <section id="tab-pettycash" class="tab-section">
+      <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);" id="cashKpiGrid"></div>
+
+      <div class="section-header">
+        <div class="section-title">💸 Petty Cash Transactions</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-green btn-sm" onclick="openCashModal('RECEIVED')">+ Cash In</button>
+          <button class="btn btn-red btn-sm" onclick="openCashModal('EXPENSE')">- Add Expense</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">📊 Category-Wise Expense Breakdown</div>
+        </div>
+        <div id="cashCategoryBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">📒 Petty Cash Ledger</div>
+        </div>
+        <div class="filter-bar">
+          <select id="cashTypeFilter" class="select" onchange="renderCashLedger()">
+            <option value="ALL">All Entries</option>
+            <option value="EXPENSE">Expenses Only</option>
+            <option value="RECEIVED">Cash Received Only</option>
+          </select>
+          <select id="cashCatFilter" class="select" onchange="renderCashLedger()">
+            <option value="ALL">All Categories</option>
+            <option value="Tea & Snacks">Tea & Snacks</option>
+            <option value="Transport / Auto">Transport / Auto</option>
+            <option value="Hardware / Tools">Hardware / Tools</option>
+            <option value="Bata / Advance">Bata / Advance</option>
+            <option value="Site Misc">Site Misc</option>
+            <option value="Office Advance">Office Advance</option>
+          </select>
+          <input id="cashSearchInput" class="input" type="text" placeholder="Search voucher or description..." oninput="renderCashLedger()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description / Paid To</th>
+                <th class="text-right">Amount (₹)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cashLedgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: STOCK IN / OUT ==================== -->
+  <div class="modal-backdrop" id="stockModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="stockModalTitle">Log Material Movement</div>
+        <button class="close-modal" onclick="closeModal('stockModal')">×</button>
+      </div>
+      <form onsubmit="submitStockEntry(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Movement Type</label>
+            <select id="stockEntryType" class="select" required>
+              <option value="IN">Stock In (+ Received at Site)</option>
+              <option value="OUT">Stock Out (- Used / Consumed)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Material</label>
+            <select id="stockEntryMaterial" class="select" required></select>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input type="date" id="stockEntryDate" class="input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Quantity</label>
+              <input type="number" id="stockEntryQty" class="input" step="any" min="0.01" placeholder="e.g., 100" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notes (Supplier, Vehicle/Challan No, or Work Area)</label>
+            <textarea id="stockEntryNote" class="textarea" rows="2" placeholder="e.g., Challan #108 - Sri Balaji Traders / Ground floor lintel concrete" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Save Stock Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD NEW MATERIAL ==================== -->
+  <div class="modal-backdrop" id="addMaterialModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">Add New Material</div>
+        <button class="close-modal" onclick="closeModal('addMaterialModal')">×</button>
+      </div>
+      <form onsubmit="submitNewMaterial(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Material Name</label>
+            <input type="text" id="newMatName" class="input" placeholder="e.g., 20mm Jelly / Aggregate" required />
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Unit</label>
+              <input type="text" id="newMatUnit" class="input" placeholder="e.g., CFT, Bags, kg, Nos" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Minimum Alert Stock</label>
+              <input type="number" id="newMatMin" class="input" min="0" value="50" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Opening Stock Quantity</label>
+            <input type="number" id="newMatOpening" class="input" min="0" step="any" value="0" required />
+          </div>
+          <button type="submit" class="btn btn-navy" style="width:100%;margin-top:4px;">Add Material</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD LABOUR CATEGORY ==================== -->
+  <div class="modal-backdrop" id="addRoleModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">Add Labour Category</div>
+        <button class="close-modal" onclick="closeModal('addRoleModal')">×</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Quick Site Presets:</div>
+      <div class="preset-chips">
+        <button type="button" class="chip-btn" onclick="fillRolePreset('BB','Bar Bender',950)">+ BB (Bar Bender)</button>
+        <button type="button" class="chip-btn" onclick="fillRolePreset('CP','Carpenter',950)">+ CP (Carpenter)</button>
+        <button type="button" class="chip-btn" onclick="fillRolePreset('EL','Electrician',900)">+ EL (Electrician)</button>
+        <button type="button" class="chip-btn" onclick="fillRolePreset('PL','Plumber',900)">+ PL (Plumber)</button>
+        <button type="button" class="chip-btn" onclick="fillRolePreset('PN','Painter',850)">+ PN (Painter)</button>
+      </div>
+      <form onsubmit="submitNewRole(event)">
+        <div class="form-grid">
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Short Code</label>
+              <input type="text" id="newRoleCode" class="input" maxlength="5" placeholder="e.g., BB" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Daily Wage Rate (₹)</label>
+              <input type="number" id="newRoleRate" class="input" min="100" step="10" placeholder="950" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category Description</label>
+            <input type="text" id="newRoleName" class="input" placeholder="e.g., Bar Bender / Steel Fitter" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PETTY CASH ENTRY ==================== -->
+  <div class="modal-backdrop" id="cashModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="cashModalTitle">Add Petty Cash Entry</div>
+        <button class="close-modal" onclick="closeModal('cashModal')">×</button>
+      </div>
+      <form onsubmit="submitCashEntry(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Transaction Type</label>
+            <select id="cashEntryType" class="select" onchange="syncCashCategories()" required>
+              <option value="EXPENSE">Expense (Cash Paid Out)</option>
+              <option value="RECEIVED">Cash Received (Site Advance Top-up)</option>
+            </select>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input type="date" id="cashEntryDate" class="input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Amount (₹)</label>
+              <input type="number" id="cashEntryAmount" class="input" min="1" step="any" placeholder="e.g., 250" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="cashEntryCategory" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description / Paid To / Voucher Note</label>
+            <input type="text" id="cashEntryDesc" class="input" placeholder="e.g., Morning & evening tea/vada for 14 workers" required />
+          </div>
+          <button type="submit" class="btn btn-green" style="width:100%;margin-top:4px;">Save Cash Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const STORAGE_KEY = 'sitetrack_pro_v2';
+
+    function getTodayStr() {
+      const d = new Date();
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      return new Date(d - tzOffset).toISOString().split('T')[0];
+    }
+
+    function getOffsetDateStr(daysOffset) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      return new Date(d - tzOffset).toISOString().split('T')[0];
+    }
+
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function defaultState() {
+      const today = getTodayStr();
+      const yesterday = getOffsetDateStr(-1);
+      const twoDaysAgo = getOffsetDateStr(-2);
+
+      return {
+        site: {
+          name: 'Sri Murugan Residency — Block A',
+          location: 'Chennai, TN',
+          engineer: 'Er. Karthik'
+        },
+        materials: [
+          { id: 'm1', name: 'M-Sand', unit: 'CFT', minLevel: 200 },
+          { id: 'm2', name: 'P-Sand', unit: 'CFT', minLevel: 120 },
+          { id: 'm3', name: 'Steel (TMT)', unit: 'kg', minLevel: 600 },
+          { id: 'm4', name: 'Cement', unit: 'Bags', minLevel: 50 },
+          { id: 'm5', name: 'Bricks', unit: 'Nos', minLevel: 1500 }
+        ],
+        stockLogs: [
+          { id: 's1', date: twoDaysAgo, materialId: 'm1', type: 'IN', qty: 400, note: 'Opening load — Challan #301 (Sri Lakshmi Tipper)' },
+          { id: 's2', date: twoDaysAgo, materialId: 'm2', type: 'IN', qty: 200, note: 'Opening load — Plastering sand 2 units' },
+          { id: 's3', date: twoDaysAgo, materialId: 'm3', type: 'IN', qty: 1850, note: '12mm & 16mm Fe550D TMT bars — Inv #882' },
+          { id: 's4', date: twoDaysAgo, materialId: 'm4', type: 'IN', qty: 120, note: 'OPC 53 Grade Cement — 120 bags unloaded in shed' },
+          { id: 's5', date: twoDaysAgo, materialId: 'm5', type: 'IN', qty: 4000, note: 'Chamber red bricks — 1 tractor load' },
+          { id: 's6', date: yesterday, materialId: 'm4', type: 'OUT', qty: 32, note: 'Plinth beam & column concreting (1:1.5:3 mix)' },
+          { id: 's7', date: yesterday, materialId: 'm1', type: 'OUT', qty: 110, note: 'Used for concrete & basement filling' },
+          { id: 's8', date: today, materialId: 'm5', type: 'OUT', qty: 1200, note: 'Ground floor main wall 9-inch brickwork' },
+          { id: 's9', date: today, materialId: 'm2', type: 'OUT', qty: 95, note: 'Mortar mixing for brickwork (below min alert)' }
+        ],
+        labourRoles: [
+          { id: 'r_mas', code: 'MAS', name: 'Masthiri / Mason', rate: 1000 },
+          { id: 'r_mc', code: 'MC', name: 'Male Coolie / Helper', rate: 750 },
+          { id: 'r_fc', code: 'FC', name: 'Female Coolie / Helper', rate: 600 }
+        ],
+        labourLogs: {
+          [yesterday]: {
+            date: yesterday,
+            counts: { r_mas: 3, r_mc: 5, r_fc: 2 },
+            ratesSnapshot: { r_mas: 1000, r_mc: 750, r_fc: 600 },
+            otAmount: 200,
+            note: 'Perumal Maistry — Column box shuttering & curing'
+          },
+          [today]: {
+            date: today,
+            counts: { r_mas: 4, r_mc: 6, r_fc: 2 },
+            ratesSnapshot: { r_mas: 1000, r_mc: 750, r_fc: 600 },
+            otAmount: 150,
+            note: 'Perumal Maistry — Ground floor brickwork & lintel prep'
+          }
+        },
+        cashLogs: [
+          { id: 'c1', date: twoDaysAgo, type: 'RECEIVED', category: 'Office Advance', amount: 15000, desc: 'Weekly site petty cash advance from Head Office' },
+          { id: 'c2', date: yesterday, type: 'EXPENSE', category: 'Tea & Snacks', amount: 340, desc: 'Morning & evening tea/vada for 10 workers' },
+          { id: 'c3', date: yesterday, type: 'EXPENSE', category: 'Hardware / Tools', amount: 850, desc: 'Binding wire 5kg, mason thread & 4-inch nails' },
+          { id: 'c4', date: today, type: 'EXPENSE', category: 'Transport / Auto', amount: 450, desc: 'Mini auto hire for urgent cement & PVC pipe pickup' },
+          { id: 'c5', date: today, type: 'EXPENSE', category: 'Tea & Snacks', amount: 410, desc: 'Tea & biscuits for 12 site workers' }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const init = defaultState();
+      saveState(init);
+      return init;
+    }
+
+    function saveState(nextState = state) {
+      state = nextState;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Site Header Binding
+    function initHeader() {
+      const nameEl = document.getElementById('siteNameInput');
+      const locEl = document.getElementById('siteLocInput');
+      const engEl = document.getElementById('siteEngInput');
+
+      nameEl.value = state.site.name;
+      locEl.value = state.site.location;
+      engEl.value = state.site.engineer;
+
+      nameEl.addEventListener('input', () => { state.site.name = nameEl.value; saveState(); });
+      locEl.addEventListener('input', () => { state.site.location = locEl.value; saveState(); });
+      engEl.addEventListener('input', () => { state.site.engineer = engEl.value; saveState(); });
+    }
+
+    // Navigation
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
+
+      renderAll();
+    }
+
+    // ==================== MATERIAL CALCULATIONS & RENDER ====================
+    function getMaterialStock(materialId) {
+      return state.stockLogs
+        .filter(log => log.materialId === materialId)
+        .reduce((acc, log) => log.type === 'IN' ? acc + Number(log.qty) : acc - Number(log.qty), 0);
+    }
+
+    function renderMaterials() {
+      const grid = document.getElementById('materialCardsGrid');
+      const filterSel = document.getElementById('matFilterSelect');
+      const currentFilter = filterSel.value || 'ALL';
+
+      filterSel.innerHTML = '<option value="ALL">All Materials</option>' +
+        state.materials.map(m => `<option value="${m.id}">${m.name} (${m.unit})</option>`).join('');
+      filterSel.value = currentFilter;
+
+      grid.innerHTML = state.materials.map(mat => {
+        const stock = getMaterialStock(mat.id);
+        const isLow = stock <= Number(mat.minLevel);
+        return `
+          <div class="mat-card ${isLow ? 'low-stock' : ''}">
+            <div class="mat-top">
+              <div>
+                <div class="mat-name">${mat.name}</div>
+                <div class="mat-stock">${stock.toLocaleString('en-IN')} <span class="mat-unit">${mat.unit}</span></div>
+              </div>
+              <span class="badge ${isLow ? 'badge-red' : 'badge-green'}">
+                ${isLow ? 'Low Stock (≤' + mat.minLevel + ')' : 'In Stock'}
+              </span>
+            </div>
+            <div class="mat-actions">
+              <button class="btn btn-green btn-sm" onclick="openStockModal('IN', '${mat.id}')">+ Stock In</button>
+              <button class="btn btn-outline btn-sm" onclick="openStockModal('OUT', '${mat.id}')">- Stock Out</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderMaterialLogs();
+    }
+
+    function renderMaterialLogs() {
+      const tbody = document.getElementById('materialLogsBody');
+      const matFilter = document.getElementById('matFilterSelect').value;
+      const typeFilter = document.getElementById('matTypeFilter').value;
+      const search = (document.getElementById('matSearchInput').value || '').toLowerCase();
+
+      const matMap = Object.fromEntries(state.materials.map(m => [m.id, m]));
+
+      const filtered = [...state.stockLogs]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter(log => {
+          if (matFilter !== 'ALL' && log.materialId !== matFilter) return false;
+          if (typeFilter !== 'ALL' && log.type !== typeFilter) return false;
+          const mName = (matMap[log.materialId]?.name || '').toLowerCase();
+          if (search && !log.note.toLowerCase().includes(search) && !mName.includes(search)) return false;
+          return true;
+        });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">No material entries match your filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(log => {
+        const mat = matMap[log.materialId] || { name: 'Unknown', unit: '' };
+        const isIn = log.type === 'IN';
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${log.date}</td>
+            <td><strong>${mat.name}</strong></td>
+            <td><span class="badge ${isIn ? 'badge-green' : 'badge-amber'}">${isIn ? '+ IN' : '- OUT'}</span></td>
+            <td class="text-right" style="font-weight:700;color:${isIn ? 'var(--green)' : 'var(--text)'};">
+              ${isIn ? '+' : '-'}${Number(log.qty).toLocaleString('en-IN')} ${mat.unit}
+            </td>
+            <td>${log.note}</td>
+            <td class="text-right">
+              <button class="del-btn" onclick="deleteStockLog('${log.id}')" title="Delete & recalculate stock">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openStockModal(type = 'IN', materialId = '') {
+      document.getElementById('stockModalTitle').textContent = type === 'IN' ? 'Log Material Stock IN (+)' : 'Log Material Stock OUT (-)';
+      document.getElementById('stockEntryType').value = type;
+      const matSel = document.getElementById('stockEntryMaterial');
+      matSel.innerHTML = state.materials.map(m => `<option value="${m.id}">${m.name} (${m.unit})</option>`).join('');
+      if (materialId) matSel.value = materialId;
+      document.getElementById('stockEntryDate').value = getTodayStr();
+      document.getElementById('stockEntryQty').value = '';
+      document.getElementById('stockEntryNote').value = '';
+      document.getElementById('stockModal').classList.add('open');
+    }
+
+    function submitStockEntry(e) {
+      e.preventDefault();
+      const type = document.getElementById('stockEntryType').value;
+      const materialId = document.getElementById('stockEntryMaterial').value;
+      const date = document.getElementById('stockEntryDate').value;
+      const qty = parseFloat(document.getElementById('stockEntryQty').value);
+      const note = document.getElementById('stockEntryNote').value.trim();
+
+      if (!qty || qty <= 0) return;
+
+      state.stockLogs.push({
+        id: 's_' + Date.now(),
+        date,
+        materialId,
+        type,
+        qty,
+        note
+      });
+
+      saveState();
+      closeModal('stockModal');
+      renderAll();
+      showToast(type === 'IN' ? 'Stock added!' : 'Stock usage logged!');
+    }
+
+    function deleteStockLog(id) {
+      if (!confirm('Delete this material entry? Live stock will adjust automatically.')) return;
+      state.stockLogs = state.stockLogs.filter(l => l.id !== id);
+      saveState();
+      renderAll();
+      showToast('Entry deleted & stock updated');
+    }
+
+    function openAddMaterialModal() {
+      document.getElementById('newMatName').value = '';
+      document.getElementById('newMatUnit').value = '';
+      document.getElementById('newMatMin').value = '50';
+      document.getElementById('newMatOpening').value = '0';
+      document.getElementById('addMaterialModal').classList.add('open');
+    }
+
+    function submitNewMaterial(e) {
+      e.preventDefault();
+      const name = document.getElementById('newMatName').value.trim();
+      const unit = document.getElementById('newMatUnit').value.trim();
+      const minLevel = parseFloat(document.getElementById('newMatMin').value) || 0;
+      const opening = parseFloat(document.getElementById('newMatOpening').value) || 0;
+
+      const id = 'm_' + Date.now();
+      state.materials.push({ id, name, unit, minLevel });
+
+      if (opening > 0) {
+        state.stockLogs.push({
+          id: 's_' + Date.now(),
+          date: getTodayStr(),
+          materialId: id,
+          type: 'IN',
+          qty: opening,
+          note: 'Opening stock balance'
+        });
+      }
+
+      saveState();
+      closeModal('addMaterialModal');
+      renderAll();
+      showToast(`${name} added to inventory!`);
+    }
+
+    // ==================== LABOUR ATTENDANCE (MAS / MC / FC) ====================
+    let selectedLabourDate = getTodayStr();
+
+    function switchLabourSubtab(sub) {
+      const isDaily = sub === 'daily';
+      document.getElementById('subtabDailyBtn').classList.toggle('active', isDaily);
+      document.getElementById('subtabRegisterBtn').classList.toggle('active', !isDaily);
+      document.getElementById('labourDailyView').style.display = isDaily ? 'block' : 'none';
+      document.getElementById('labourRegisterView').style.display = isDaily ? 'none' : 'block';
+      if (!isDaily) renderLabourRegister();
+    }
+
+    function setLabourToday() {
+      selectedLabourDate = getTodayStr();
+      document.getElementById('labourDateInput').value = selectedLabourDate;
+      loadLabourDate();
+    }
+
+    function shiftLabourDate(delta) {
+      const d = new Date(selectedLabourDate + 'T00:00:00');
+      d.setDate(d.getDate() + delta);
+      const tzOffset = d.getTimezoneOffset() * 60000;
+      selectedLabourDate = new Date(d - tzOffset).toISOString().split('T')[0];
+      document.getElementById('labourDateInput').value = selectedLabourDate;
+      loadLabourDate();
+    }
+
+    function getOrCreateLabourRecord(dateStr) {
+      if (!state.labourLogs[dateStr]) {
+        const counts = {};
+        const ratesSnapshot = {};
+        state.labourRoles.forEach(r => {
+          counts[r.id] = 0;
+          ratesSnapshot[r.id] = r.rate;
+        });
+        return { date: dateStr, counts, ratesSnapshot, otAmount: 0, note: '' };
+      }
+      return state.labourLogs[dateStr];
+    }
+
+    function loadLabourDate() {
+      selectedLabourDate = document.getElementById('labourDateInput').value || getTodayStr();
+      const rec = getOrCreateLabourRecord(selectedLabourDate);
+      document.getElementById('labourNoteInput').value = rec.note || '';
+      document.getElementById('labourOtInput').value = rec.otAmount || '';
+      renderLabourRoleCards();
+    }
+
+    function adjustRoleCount(roleId, delta) {
+      const rec = getOrCreateLabourRecord(selectedLabourDate);
+      const current = Number(rec.counts[roleId] || 0);
+      const next = Math.max(0, Math.round((current + delta) * 2) / 2);
+      rec.counts[roleId] = next;
+      if (!rec.ratesSnapshot) rec.ratesSnapshot = {};
+      const role = state.labourRoles.find(r => r.id === roleId);
+      if (role) rec.ratesSnapshot[roleId] = role.rate;
+
+      state.labourLogs[selectedLabourDate] = rec;
+      saveState();
+      renderLabourRoleCards();
+      renderDashboard();
+    }
+
+    function updateRoleRate(roleId, newRateVal) {
+      const rate = Math.max(0, parseFloat(newRateVal) || 0);
+      const role = state.labourRoles.find(r => r.id === roleId);
+      if (role) role.rate = rate;
+
+      if (state.labourLogs[selectedLabourDate]) {
+        if (!state.labourLogs[selectedLabourDate].ratesSnapshot) {
+          state.labourLogs[selectedLabourDate].ratesSnapshot = {};
+        }
+        state.labourLogs[selectedLabourDate].ratesSnapshot[roleId] = rate;
+      }
+      saveState();
+      renderLabourRoleCards();
+      renderDashboard();
+    }
+
+    function saveCurrentLabourEntry() {
+      const rec = getOrCreateLabourRecord(selectedLabourDate);
+      rec.note = document.getElementById('labourNoteInput').value;
+      rec.otAmount = parseFloat(document.getElementById('labourOtInput').value) || 0;
+      if (!rec.ratesSnapshot) rec.ratesSnapshot = {};
+      state.labourRoles.forEach(r => {
+        rec.ratesSnapshot[r.id] = r.rate;
+      });
+      state.labourLogs[selectedLabourDate] = rec;
+      saveState();
+      updateDailyLabourBanner();
+      renderDashboard();
+    }
+
+    function calculateLabourDayStats(rec) {
+      if (!rec) return { totalHeadcount: 0, totalWage: 0, breakdown: [] };
+      let totalHeadcount = 0;
+      let wageSum = 0;
+      const breakdown = [];
+
+      state.labourRoles.forEach(role => {
+        const cnt = Number(rec.counts?.[role.id] || 0);
+        const rate = Number(rec.ratesSnapshot?.[role.id] ?? role.rate);
+        if (cnt > 0) {
+          totalHeadcount += cnt;
+          wageSum += cnt * rate;
+          breakdown.push(`${role.code}: ${cnt}`);
+        }
+      });
+
+      const ot = Number(rec.otAmount || 0);
+      return {
+        totalHeadcount,
+        wageSum,
+        ot,
+        totalWage: wageSum + ot,
+        breakdown
+      };
+    }
+
+    function renderLabourRoleCards() {
+      const list = document.getElementById('labourRoleList');
+      const rec = getOrCreateLabourRecord(selectedLabourDate);
+
+      list.innerHTML = state.labourRoles.map(role => {
+        const count = Number(rec.counts?.[role.id] || 0);
+        const rate = Number(rec.ratesSnapshot?.[role.id] ?? role.rate);
+        const subtotal = count * rate;
+        return `
+          <div class="role-card">
+            <div class="role-info">
+              <div class="role-code-badge">${role.code}</div>
+              <div>
+                <div class="role-title">${role.name}</div>
+                <div class="role-rate-row">
+                  <span>Rate: ₹</span>
+                  <input type="number" class="rate-input" value="${rate}" min="0" step="10" onchange="updateRoleRate('${role.id}', this.value)" />
+                  <span>/day</span>
+                </div>
+              </div>
+            </div>
+            <div class="stepper-group">
+              <button type="button" class="step-btn" onclick="adjustRoleCount('${role.id}', -1)">−</button>
+              <div class="count-display">${count}</div>
+              <button type="button" class="step-btn plus" onclick="adjustRoleCount('${role.id}', 1)">+</button>
+              <button type="button" class="step-btn half" onclick="adjustRoleCount('${role.id}', 0.5)">+0.5</button>
+            </div>
+            <div class="role-subtotal">${formatINR(subtotal)}</div>
+          </div>
+        `;
+      }).join('');
+
+      updateDailyLabourBanner();
+    }
+
+    function updateDailyLabourBanner() {
+      const rec = state.labourLogs[selectedLabourDate];
+      const stats = calculateLabourDayStats(rec);
+      const breakdownText = stats.breakdown.length ? stats.breakdown.join(' • ') : 'No workers entered yet';
+
+      document.getElementById('dailyLabourBanner').innerHTML = `
+        <div>
+          <div style="font-size:12px;color:#cbd5e1;font-weight:600;">${selectedLabourDate} — Headcount Summary</div>
+          <div style="font-size:15px;font-weight:700;margin-top:2px;">${breakdownText} &nbsp;|&nbsp; Total: ${stats.totalHeadcount}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#cbd5e1;">Daily Wage + OT</div>
+          <div style="font-size:20px;font-weight:800;color:#fbbf24;">${formatINR(stats.totalWage)}</div>
+        </div>
+      `;
+    }
+
+    function openAddRoleModal() {
+      document.getElementById('newRoleCode').value = '';
+      document.getElementById('newRoleName').value = '';
+      document.getElementById('newRoleRate').value = '';
+      document.getElementById('addRoleModal').classList.add('open');
+    }
+
+    function fillRolePreset(code, name, rate) {
+      document.getElementById('newRoleCode').value = code;
+      document.getElementById('newRoleName').value = name;
+      document.getElementById('newRoleRate').value = rate;
+    }
+
+    function submitNewRole(e) {
+      e.preventDefault();
+      const code = document.getElementById('newRoleCode').value.trim().toUpperCase();
+      const name = document.getElementById('newRoleName').value.trim();
+      const rate = parseFloat(document.getElementById('newRoleRate').value) || 0;
+
+      state.labourRoles.push({
+        id: 'r_' + Date.now(),
+        code,
+        name,
+        rate
+      });
+
+      saveState();
+      closeModal('addRoleModal');
+      renderLabourRoleCards();
+      showToast(`Added ${code} (${name})`);
+    }
+
+    function renderLabourRegister() {
+      const filter = document.getElementById('labourPeriodFilter').value;
+      const today = getTodayStr();
+      const sevenDaysAgo = getOffsetDateStr(-6);
+      const monthPrefix = today.slice(0, 7);
+
+      const entries = Object.values(state.labourLogs)
+        .filter(rec => {
+          const stats = calculateLabourDayStats(rec);
+          if (stats.totalHeadcount === 0 && !rec.otAmount && !rec.note) return false;
+          if (filter === '7') return rec.date >= sevenDaysAgo && rec.date <= today;
+          if (filter === 'MONTH') return rec.date.startsWith(monthPrefix);
+          return true;
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      // Category-wise summary
+      const roleTotals = {};
+      state.labourRoles.forEach(r => {
+        roleTotals[r.id] = { code: r.code, name: r.name, manDays: 0, amount: 0 };
+      });
+      let totalOt = 0;
+
+      entries.forEach(rec => {
+        totalOt += Number(rec.otAmount || 0);
+        state.labourRoles.forEach(r => {
+          const cnt = Number(rec.counts?.[r.id] || 0);
+          const rate = Number(rec.ratesSnapshot?.[r.id] ?? r.rate);
+          roleTotals[r.id].manDays += cnt;
+          roleTotals[r.id].amount += cnt * rate;
+        });
+      });
+
+      let grandWages = totalOt;
+      const summaryRows = Object.values(roleTotals).map(rt => {
+        grandWages += rt.amount;
+        return `
+          <tr>
+            <td><span class="badge badge-slate">${rt.code}</span></td>
+            <td><strong>${rt.name}</strong></td>
+            <td class="text-right">${rt.manDays}</td>
+            <td class="text-right">${formatINR(rt.amount)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('labourBillSummaryBody').innerHTML = summaryRows + `
+        <tr>
+          <td>—</td>
+          <td>OT / Bata / Tea Allowance</td>
+          <td class="text-right">—</td>
+          <td class="text-right">${formatINR(totalOt)}</td>
+        </tr>
+        <tr style="background:var(--surface-2);font-weight:800;">
+          <td colspan="3">GRAND TOTAL PAYABLE</td>
+          <td class="text-right" style="color:var(--green);font-size:15px;">${formatINR(grandWages)}</td>
+        </tr>
+      `;
+
+      // Date-wise Muster Table
+      const musterBody = document.getElementById('labourMusterBody');
+      if (!entries.length) {
+        musterBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:18px;">No labour records for selected period.</td></tr>';
+        return;
+      }
+
+      musterBody.innerHTML = entries.map(rec => {
+        const stats = calculateLabourDayStats(rec);
+        return `
+          <tr>
+            <td style="white-space:nowrap;font-weight:700;">${rec.date}</td>
+            <td>
+              ${stats.breakdown.map(b => `<span class="badge badge-blue" style="margin-right:4px;">${b}</span>`).join('')}
+              <span style="font-size:12px;color:var(--text-muted);">(Total: ${stats.totalHeadcount})</span>
+            </td>
+            <td>${rec.note || '<span style="color:var(--text-muted);">—</span>'}</td>
+            <td class="text-right">${formatINR(stats.ot)}</td>
+            <td class="text-right" style="font-weight:700;color:var(--green);">${formatINR(stats.totalWage)}</td>
+            <td class="text-right" style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:11px;" onclick="editLabourDate('${rec.date}')">Edit</button>
+              <button class="del-btn" onclick="deleteLabourDate('${rec.date}')">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function editLabourDate(dateStr) {
+      selectedLabourDate = dateStr;
+      document.getElementById('labourDateInput').value = dateStr;
+      switchLabourSubtab('daily');
+      loadLabourDate();
+    }
+
+    function deleteLabourDate(dateStr) {
+      if (!confirm(`Delete labour attendance record for ${dateStr}?`)) return;
+      delete state.labourLogs[dateStr];
+      saveState();
+      renderLabourRegister();
+      renderDashboard();
+      showToast('Labour record deleted');
+    }
+
+    // ==================== PETTY CASH DETAILS ====================
+    function getCashTotals() {
+      let received = 0;
+      let spent = 0;
+      state.cashLogs.forEach(c => {
+        if (c.type === 'RECEIVED') received += Number(c.amount);
+        else spent += Number(c.amount);
+      });
+      return { received, spent, balance: received - spent };
+    }
+
+    function renderPettyCash() {
+      const { received, spent, balance } = getCashTotals();
+
+      document.getElementById('cashKpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Cash Received</div>
+          <div class="kpi-value" style="color:var(--green);">${formatINR(received)}</div>
+          <div class="kpi-sub">Total advances</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Spent</div>
+          <div class="kpi-value" style="color:var(--red);">${formatINR(spent)}</div>
+          <div class="kpi-sub">Site expenses</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cash in Hand</div>
+          <div class="kpi-value" style="color:${balance >= 0 ? 'var(--navy)' : 'var(--red)'};">${formatINR(balance)}</div>
+          <div class="kpi-sub">Available balance</div>
+        </div>
+      `;
+
+      // Category breakdown
+      const cats = ['Tea & Snacks', 'Transport / Auto', 'Hardware / Tools', 'Bata / Advance', 'Site Misc'];
+      const catSums = {};
+      cats.forEach(c => catSums[c] = 0);
+      state.cashLogs.filter(c => c.type === 'EXPENSE').forEach(c => {
+        catSums[c.category] = (catSums[c.category] || 0) + Number(c.amount);
+      });
+
+      const barsContainer = document.getElementById('cashCategoryBars');
+      if (spent === 0) {
+        barsContainer.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">No expenses recorded yet.</div>';
+      } else {
+        barsContainer.innerHTML = Object.entries(catSums)
+          .filter(([, amt]) => amt > 0)
+          .sort((a, b) => b[1] - a[1])
+          .map(([cat, amt]) => {
+            const pct = Math.round((amt / spent) * 100);
+            return `
+              <div class="cat-bar-row">
+                <div class="cat-bar-top">
+                  <span>${cat}</span>
+                  <span>${formatINR(amt)} (${pct}%)</span>
+                </div>
+                <div class="cat-bar-track">
+                  <div class="cat-bar-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+      }
+
+      renderCashLedger();
+    }
+
+    function renderCashLedger() {
+      const tbody = document.getElementById('cashLedgerBody');
+      const typeFilter = document.getElementById('cashTypeFilter').value;
+      const catFilter = document.getElementById('cashCatFilter').value;
+      const search = (document.getElementById('cashSearchInput').value || '').toLowerCase();
+
+      const filtered = [...state.cashLogs]
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .filter(c => {
+          if (typeFilter !== 'ALL' && c.type !== typeFilter) return false;
+          if (catFilter !== 'ALL' && c.category !== catFilter) return false;
+          if (search && !c.desc.toLowerCase().includes(search) && !c.category.toLowerCase().includes(search)) return false;
+          return true;
+        });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:18px;">No petty cash entries found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        const isRec = c.type === 'RECEIVED';
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${c.date}</td>
+            <td><span class="badge ${isRec ? 'badge-green' : 'badge-slate'}">${c.category}</span></td>
+            <td>${c.desc}</td>
+            <td class="text-right" style="font-weight:700;color:${isRec ? 'var(--green)' : 'var(--red)'};">
+              ${isRec ? '+' : '-'}${formatINR(c.amount)}
+            </td>
+            <td class="text-right">
+              <button class="del-btn" onclick="deleteCashEntry('${c.id}')">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function syncCashCategories() {
+      const type = document.getElementById('cashEntryType').value;
+      const catSel = document.getElementById('cashEntryCategory');
+      if (type === 'RECEIVED') {
+        catSel.innerHTML = `
+          <option value="Office Advance">Office Advance</option>
+          <option value="Client / Owner Advance">Client / Owner Advance</option>
+          <option value="Cash Top-up">Cash Top-up</option>
+        `;
+      } else {
+        catSel.innerHTML = `
+          <option value="Tea & Snacks">Tea & Snacks</option>
+          <option value="Transport / Auto">Transport / Auto</option>
+          <option value="Hardware / Tools">Hardware / Tools</option>
+          <option value="Bata / Advance">Bata / Advance</option>
+          <option value="Site Misc">Site Misc</option>
+        `;
+      }
+    }
+
+    function openCashModal(type = 'EXPENSE') {
+      document.getElementById('cashModalTitle').textContent = type === 'RECEIVED' ? 'Add Cash Received (+)' : 'Add Site Expense (-)';
+      document.getElementById('cashEntryType').value = type;
+      syncCashCategories();
+      document.getElementById('cashEntryDate').value = getTodayStr();
+      document.getElementById('cashEntryAmount').value = '';
+      document.getElementById('cashEntryDesc').value = '';
+      document.getElementById('cashModal').classList.add('open');
+    }
+
+    function submitCashEntry(e) {
+      e.preventDefault();
+      const type = document.getElementById('cashEntryType').value;
+      const date = document.getElementById('cashEntryDate').value;
+      const amount = parseFloat(document.getElementById('cashEntryAmount').value);
+      const category = document.getElementById('cashEntryCategory').value;
+      const desc = document.getElementById('cashEntryDesc').value.trim();
+
+      if (!amount || amount <= 0) return;
+
+      state.cashLogs.push({
+        id: 'c_' + Date.now(),
+        date,
+        type,
+        category,
+        amount,
+        desc
+      });
+
+      saveState();
+      closeModal('cashModal');
+      renderAll();
+      showToast(type === 'RECEIVED' ? 'Cash added!' : 'Expense recorded!');
+    }
+
+    function deleteCashEntry(id) {
+      if (!confirm('Delete this petty cash entry?')) return;
+      state.cashLogs = state.cashLogs.filter(c => c.id !== id);
+      saveState();
+      renderAll();
+      showToast('Cash entry deleted');
+    }
+
+    // ==================== DASHBOARD ====================
+    function renderDashboard() {
+      const today = getTodayStr();
+      document.getElementById('todayDateLabel').textContent = 'Today: ' + today;
+
+      const todayLabour = calculateLabourDayStats(state.labourLogs[today]);
+      const { balance, spent } = getCashTotals();
+      const lowItems = state.materials.filter(m => getMaterialStock(m.id) <= Number(m.minLevel));
+      const todayStockCount = state.stockLogs.filter(s => s.date === today).length;
+
+      document.getElementById('dashboardKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Today's Labour</div>
+          <div class="kpi-value">${todayLabour.totalHeadcount} <span style="font-size:13px;font-weight:600;color:var(--green);">(${formatINR(todayLabour.totalWage)})</span></div>
+          <div class="kpi-sub">${todayLabour.breakdown.length ? todayLabour.breakdown.join(' | ') : 'No attendance logged today'}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Petty Cash Balance</div>
+          <div class="kpi-value" style="color:${balance >= 0 ? 'var(--green)' : 'var(--red)'};">${formatINR(balance)}</div>
+          <div class="kpi-sub">Total Spent: ${formatINR(spent)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Low Stock Alerts</div>
+          <div class="kpi-value" style="color:${lowItems.length ? 'var(--red)' : 'var(--green)'};">${lowItems.length}</div>
+          <div class="kpi-sub">${lowItems.length ? lowItems.map(m => m.name).join(', ') : 'All stocks healthy'}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Today's Stock Logs</div>
+          <div class="kpi-value">${todayStockCount}</div>
+          <div class="kpi-sub">${state.materials.length} materials tracked</div>
+        </div>
+      `;
+
+      // Low Stock Card
+      document.getElementById('lowStockBadge').textContent = `${lowItems.length} Low`;
+      const lowStockList = document.getElementById('lowStockList');
+      if (!lowItems.length) {
+        lowStockList.innerHTML = '<div style="font-size:13px;color:var(--green);font-weight:600;">✓ All construction materials are above minimum reorder levels.</div>';
+      } else {
+        lowStockList.innerHTML = lowItems.map(m => {
+          const cur = getMaterialStock(m.id);
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <strong>${m.name}</strong> — <span style="color:var(--red);font-weight:700;">${cur} ${m.unit}</span> left
+                <span style="font-size:12px;color:var(--text-muted);">(Min: ${m.minLevel} ${m.unit})</span>
+              </div>
+              <button class="btn btn-green btn-sm" onclick="openStockModal('IN', '${m.id}')">+ Restock</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Unified Recent Activity Feed
+      const matMap = Object.fromEntries(state.materials.map(m => [m.id, m]));
+      const activities = [];
+
+      state.stockLogs.forEach(s => {
+        const m = matMap[s.materialId] || { name: 'Material', unit: '' };
+        activities.push({
+          date: s.date,
+          module: 'Material',
+          badge: 'badge-amber',
+          desc: `${m.name}: ${s.note}`,
+          val: `${s.type === 'IN' ? '+' : '-'}${s.qty} ${m.unit}`
+        });
+      });
+
+      Object.values(state.labourLogs).forEach(rec => {
+        const stats = calculateLabourDayStats(rec);
+        if (stats.totalHeadcount > 0 || stats.ot > 0) {
+          activities.push({
+            date: rec.date,
+            module: 'Labour',
+            badge: 'badge-blue',
+            desc: `${stats.breakdown.join(', ')}${rec.note ? ' — ' + rec.note : ''}`,
+            val: formatINR(stats.totalWage)
+          });
+        }
+      });
+
+      state.cashLogs.forEach(c => {
+        activities.push({
+          date: c.date,
+          module: 'Petty Cash',
+          badge: c.type === 'RECEIVED' ? 'badge-green' : 'badge-slate',
+          desc: `[${c.category}] ${c.desc}`,
+          val: `${c.type === 'RECEIVED' ? '+' : '-'}${formatINR(c.amount)}`
+        });
+      });
+
+      activities.sort((a, b) => b.date.localeCompare(a.date));
+      const recent = activities.slice(0, 10);
+
+      document.getElementById('recentActivityBody').innerHTML = recent.length
+        ? recent.map(a => `
+            <tr>
+              <td style="white-space:nowrap;">${a.date}</td>
+              <td><span class="badge ${a.badge}">${a.module}</span></td>
+              <td>${a.desc}</td>
+              <td class="text-right" style="font-weight:700;white-space:nowrap;">${a.val}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:16px;">No site activity recorded yet.</td></tr>';
+    }
+
+    // ==================== UTILITIES ====================
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function resetSampleData() {
+      if (!confirm('Reset all site data back to sample civil site entries?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      saveState();
+      initHeader();
+      selectedLabourDate = getTodayStr();
+      document.getElementById('labourDateInput').value = selectedLabourDate;
+      renderAll();
+      showToast('Sample data restored');
+    }
+
+    function exportCSV() {
+      const matMap = Object.fromEntries(state.materials.map(m => [m.id, m]));
+      const rows = [
+        ['Site Name', state.site.name, 'Location', state.site.location, 'Engineer', state.site.engineer],
+        [],
+        ['SECTION', 'DATE', 'CATEGORY / ITEM', 'TYPE / BREAKDOWN', 'QUANTITY / COUNT', 'AMOUNT (INR)', 'NOTES']
+      ];
+
+      state.stockLogs.forEach(s => {
+        const m = matMap[s.materialId] || { name: 'Material', unit: '' };
+        rows.push(['MATERIAL', s.date, m.name, s.type, `${s.qty} ${m.unit}`, '', s.note]);
+      });
+
+      Object.values(state.labourLogs).forEach(rec => {
+        const stats = calculateLabourDayStats(rec);
+        if (stats.totalHeadcount > 0 || stats.ot > 0) {
+          rows.push(['LABOUR', rec.date, 'Muster Roll', stats.breakdown.join(' | '), stats.totalHeadcount, stats.totalWage, rec.note]);
+        }
+      });
+
+      state.cashLogs.forEach(c => {
+        rows.push(['PETTY CASH', c.date, c.category, c.type, '', c.amount, c.desc]);
+      });
+
+      const csvContent = rows
+        .map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SiteTrack_Report_${getTodayStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV report downloaded');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderMaterials();
+      loadLabourDate();
+      renderPettyCash();
+    }
+
+    // Boot
+    initHeader();
+    document.getElementById('labourDateInput').value = selectedLabourDate;
+    renderAll();
+  </script>
+</body>
+</html>
